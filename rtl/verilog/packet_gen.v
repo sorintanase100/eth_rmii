@@ -154,11 +154,11 @@ module packet_gen
     wire          fifo_has_space;
 
     assign fifo_has_space = (fifo_count < FIFO_DEPTH - DATA_BYTES ) ? 1'b1 : 1'b0; //PACKET_PAYLOAD_BYTES in loc de DATA_BYTES
-    // Acest lucru indica faptul ca acest pachet are spa?iu pentru a intra în fifo
+    // Acest lucru indica faptul ca acest pachet are spa?iu pentru a intra Ã®n fifo
 
     assign packet_start_valid = s_axis_tvalid && s_axis_tready && s_axis_tfirst && fifo_has_space;
     // Pachetul porneste atunci cand primul simbol al fluxului de date ?i fluxul este pregatit si cand este spatiu in fifo
-    // În caz contrar, este omis
+    // ÃŽn caz contrar, este omis
 
     // Creaza indicator de validare a pachetului
     reg fifo_wr_en2;
