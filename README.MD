@@ -1,4 +1,4 @@
-Ethernet (MAC Layer) source code (in Verilog) for a FastEthernet communication using RMII(Reduced Media Independent Interface) interface. 
+<h1>Ethernet (MAC Layer) source code (in Verilog) for a FastEthernet communication using RMII(Reduced Media Independent Interface) interface. </h1>
 
 Preamble|DestinationMACaddress|SourceMACaddress|Type/Length|UserData|FrameCheckSequence (FCS)
     8	           6	              6	            2	    46 - 1500	        4
