@@ -11,5 +11,7 @@ The code comprises 3 main parts :<br>
         Details : <br>
     -Rx module (packet_recv.v) <= where packets are received usign a FSM (Full State Machine) for each field of Ethernet packet structure and passed through a buffer (FIFO). <br>
         Details :
+
+The code works only for Nexys DDR 4 ! 
 </pre>
 
