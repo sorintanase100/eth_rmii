@@ -1,6 +1,6 @@
 <h1>Ethernet (MAC Layer) source code (in Verilog) for a FastEthernet communication using RMII(Reduced Media Independent Interface) interface. </h1>
 <img src="https://github.com/sorintanase100/eth_rmii/edit/main/IEEE-802.3-Ethernet-Frame-Format.png" alt="ETH_RMII" width="%60">
-<p>
+<pre>
 The code comprises 3 main parts :<br>
     - Main module (Top) <= Where the signals are mapped to constraints , the payload is generated and other modules are wrapped together.<br>
         Details : <br>
@@ -11,5 +11,5 @@ The code comprises 3 main parts :<br>
         Details : <br>
     -Rx module (packet_recv.v) <= where packets are received usign a FSM (Full State Machine) for each field of Ethernet packet structure and passed through a buffer (FIFO). <br>
         Details :
-</p>
+</pre>
 
