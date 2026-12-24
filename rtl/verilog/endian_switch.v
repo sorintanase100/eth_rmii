@@ -7,31 +7,17 @@ module endian_switch
    )
 	(
     input [INPUT_BYTES*BYTE_SIZE-1:0] in,
-    output [INPUT_BYTES*BYTE_SIZE-1:0] out
+    output reg [INPUT_BYTES*BYTE_SIZE-1:0] out
 	);
 
     parameter NUM_BYTES=INPUT_BYTES;
-    reg [BYTE_SIZE-1:0] aux;
-    //reg [BYTE_SIZE-1:0] aux2;
-    reg [INPUT_BYTES*BYTE_SIZE-1:0] aux3;
-  
-    
-    generate
-        integer i;
-        //genvar j;
-        always @(in) begin
-            for (i = 1; i < NUM_BYTES+1; i=i+1) begin
+    integer i;
 
-                aux = in[(NUM_BYTES-i+1)*BYTE_SIZE-1 -: BYTE_SIZE];
-
-                /*for(j=1; j<=BYTE_SIZE;j=j+1) begin
-                    
-                    aux2[BYTE_SIZE-j] = aux[j-1]; // Modifica ordinea bitilor dintr-un octet
-                end*/
-                aux3[i*BYTE_SIZE-1 -: BYTE_SIZE] = aux; // Ordoneaza octetii incepand cu MSByte.
-            end
+    always @(*) begin
+        for (i = 0; i < NUM_BYTES; i=i+1) begin
+            out[i*BYTE_SIZE +: BYTE_SIZE] =
+                in[(NUM_BYTES-1-i)*BYTE_SIZE +: BYTE_SIZE];
         end
-    endgenerate
-    assign out = aux3;
+    end
  
 endmodule

@@ -58,9 +58,17 @@ The default payload size is 128 bytes.
 
 ## Testing
 
-The testbench in `rtl/tb/ethernet_tx_tb.v` exercises the clock, reset, and
-pushbutton signals. It is a basic functional testbench and does not provide
-full Ethernet protocol conformance testing.
+`make sim` runs a self-checking Icarus Verilog testbench against the Ethernet
+header builder and CRC-32 implementation. It verifies Ethernet header byte
+order and the standard `123456789` CRC check vector (`0xCBF43926`).
+
+```bash
+make sim
+```
+
+The board-oriented testbench is `rtl/tb/ethernet_tx_tb.v`. It exercises clock,
+reset, and pushbutton behavior but does not provide full Ethernet protocol
+conformance testing.
 
 ## Scope
 
